@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Solar &amp; Geomagnetic Alerts</title>
+<link>https://SBDSBKitchener.github.io/SolarAlert/</link>
+<description>Significant solar flares, solar eruptions, geomagnetic storms, radiation storms, solar wind shocks and power-grid risk. WATCH = worth keeping an eye on; WARNING = a significant event is likely or under way; ALERT = an extreme event. Times are UTC.</description>
+<language>en</language>
+<ttl>5</ttl>
+<atom:link href="https://SBDSBKitchener.github.io/SolarAlert/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Thu, 03 Dec 2026 05:30:33 +0000</lastBuildDate>
+<item>
+<title>WATCH: Potentially dangerous sunspot AR4583 faces Earth, N06W50 (complex magnetic layout, beta-gamma-delta)</title>
+<link>https://www.swpc.noaa.gov/products/solar-region-summary</link>
+<guid isPermaLink="false">sunspot:4583:2026-12-03T00:00:00Z</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<category>Sunspot</category>
+<category>WATCH</category>
+<description>Level: WATCH. Sunspot region AR4583 (AR means active region; this is NOAA's number for it) is facing Earth, at N06W50 on the Sun, and has: a complex magnetic layout, class BGD (beta-gamma-delta), the kind most likely to produce major flares. Shape class Dac; covers 80 millionths of the Sun's visible half; 22 spots. Based on NOAA's region summary for 2026-12-03 UTC (updated daily, so up to a day old). Sunspot regions are where solar flares and eruptions come from; because this one faces Earth, anything it throws out could be aimed our way.</description>
+</item>
+</channel>
+</rss>
