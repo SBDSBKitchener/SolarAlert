@@ -247,12 +247,13 @@ readings come from a NOAA spacecraft about 1.5 million km from Earth, so effects
 
 **How a real shock is told from noise.** The speed must jump and stay up. In addition, the plasma must compress (density rises), and at least two of density, magnetic field and temperature must also jump. A speed step with no compression is not a shock and is ignored. The alert is issued about 10 minutes after the step, which is the time needed to confirm that it is lasting.
 
-**How the thresholds were set.** They were tuned using 2024 and 2025 spacecraft records. The May 2024 superstorm shock sets the ALERT limit and the January 2025 storm shock sets the WARNING limit. The March 1989 storm could not be used because there was no solar wind monitor in space at that time.
+**How the thresholds were set.** They were tuned using 2024 and 2025 spacecraft records. The May 2024 superstorm shock sets the ALERT limit and the January 2025 storm shock sets the WATCH limit; the WARNING level sits between them. The March 1989 storm could not be used because there was no solar wind monitor in space at that time.
 
 **When you get an alert.**
 
-- WARNING: speed up by at least 45 km/s, plus at least two of: density 1.8 times higher, field 1.3 times stronger, temperature 1.25 times higher.
-- ALERT: speed up by at least 120 km/s, plus at least two of: density 1.5 times higher, field 1.5 times stronger, temperature 2 times higher.
+- WATCH: speed up by at least 45 km/s, plus at least two of: density 1.8 times higher, field 1.3 times stronger, temperature 1.25 times higher.
+- WARNING: speed up by at least 120 km/s, plus at least two of: density 2.0 times higher, field 1.5 times stronger, temperature 2 times higher.
+- ALERT: speed up by at least 150 km/s, plus at least two of: density 2.2 times higher, field 1.7 times stronger, temperature 2.5 times higher.
 
 **Example message**
 
@@ -371,8 +372,9 @@ These are the values in use as of 1 November 2026. All can be changed in the sys
 | Solar wind density | Above 20 particles/cm³ | None | 1 hour | Normal is under about 10. Readings above 100 are discarded as errors. |
 | Solar wind total magnetic field (Bt) | Above 50 nT | None | 1 hour | Normal is about 5 nT. Readings above 200 are discarded as errors. |
 | Solar wind Bz (north-south field) | Below −50 nT | None | 1 hour | Negative means southward, the storm-driving direction. Readings beyond 200 nT either way are discarded as errors. |
-| Solar wind shock, WARNING | Speed jump of at least 45 km/s, plus two of: density ×1.8, field ×1.3, temperature ×1.25 | WARNING | None | The jump must last and density must rise by at least 1.2×. Issued about 10 minutes after the shock passes. Includes an Earth-arrival time estimate. |
-| Solar wind shock, ALERT | Speed jump of at least 120 km/s, plus two of: density ×1.5, field ×1.5, temperature ×2 | ALERT | None | Same confirmation rules. In the 2024–2025 calibration data this level was reached 3 times in 2024 and 2 in 2025. |
+| Solar wind shock, WATCH | Speed jump of at least 45 km/s, plus two of: density ×1.8, field ×1.3, temperature ×1.25 | WATCH | None | The jump must last and density must rise by at least 1.2×. Issued about 10 minutes after the shock passes. Includes an Earth-arrival time estimate. |
+| Solar wind shock, WARNING | Speed jump of at least 120 km/s, plus two of: density ×2.0, field ×1.5, temperature ×2 | WARNING | None | Same confirmation rules. |
+| Solar wind shock, ALERT | Speed jump of at least 150 km/s, plus two of: density ×2.2, field ×1.7, temperature ×2.5 | ALERT | None | Same confirmation rules. The May 2024 superstorm shock is the reference event for this level. |
 | Dangerous sunspot: complex magnetic layout | Region of class BGD, within 60° of disc centre | WATCH | 24 hours | Uses NOAA's daily summary, up to a day old. |
 | Dangerous sunspot: rapid growth | Area up 100 millionths or more, or 10 or more new spots, per day, for classes Fkc, Ekc, Eki or Fki | WATCH | 24 hours | Compared over a window of up to 2 days. |
 | Dangerous sunspot: high X-flare odds | NOAA X-class flare probability of 20% or more | WARNING | 24 hours | The highest level among the conditions met is used. Later new conditions trigger an update message. |

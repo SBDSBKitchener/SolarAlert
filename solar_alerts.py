@@ -237,7 +237,7 @@ def _schema():
           ("solar_wind.shock.hold_fraction", "nonneg"), ("solar_wind.shock.hold_min_readings", "posint"),
           ("solar_wind.shock.min_density_ratio", "nonneg"), ("solar_wind.shock.distance_km", "num"),
           ("solar_wind.shock.link", "str")]
-    for lv_ in ("warning", "alert"):
+    for lv_ in ("watch", "warning", "alert"):
         s += [(f"solar_wind.shock.{lv_}.speed_jump", "nonneg"), (f"solar_wind.shock.{lv_}.density_ratio", "nonneg"),
               (f"solar_wind.shock.{lv_}.field_ratio", "nonneg"), (f"solar_wind.shock.{lv_}.temperature_ratio", "nonneg"),
               (f"solar_wind.shock.{lv_}.min_met", "posint")]
@@ -297,9 +297,10 @@ def validate_config(cfg):
             if w is not None and a_ is not None and w > a_:
                 errors.append(f"flares.{kind_}: warning_min_class must not be higher than alert_min_class")
         sh = cfg["solar_wind"]["shock"]
-        if sh["warning"]["speed_jump"] and sh["alert"]["speed_jump"] and sh["warning"]["speed_jump"] > sh["alert"]["speed_jump"]:
-            errors.append("solar_wind.shock: warning.speed_jump must not be higher than alert.speed_jump")
-        for lv_ in ("warning", "alert"):
+        for lo_, hi_ in (("watch", "warning"), ("warning", "alert")):
+            if sh[lo_]["speed_jump"] and sh[hi_]["speed_jump"] and sh[lo_]["speed_jump"] > sh[hi_]["speed_jump"]:
+                errors.append(f"solar_wind.shock: {lo_}.speed_jump must not be higher than {hi_}.speed_jump")
+        for lv_ in ("watch", "warning", "alert"):
             if sh[lv_]["min_met"] > 3:
                 errors.append(f"solar_wind.shock.{lv_}.min_met: at most 3 (density, field, temperature)")
         for kind_ in ("dbdt", "geoelectric"):
@@ -1077,12 +1078,12 @@ def _ratio(pair):
 
 
 def shock_level(sc, m):
-    """'alert', 'warning' or None for a candidate's measured jumps m (speed_jump, hold, density/field/temp ratios)."""
+    """'alert', 'warning', 'watch' or None for a candidate's measured jumps m (speed_jump, hold, density/field/temp ratios)."""
     if m["hold_jump"] is None or m["hold_jump"] < sc["hold_fraction"] * m["speed_jump"]:
         return None                                        # did not persist: not a shock
     if m["density_ratio"] is None or m["density_ratio"] < sc["min_density_ratio"]:
         return None                                        # a fast-forward shock always compresses the plasma
-    for level in ("alert", "warning"):
+    for level in ("alert", "warning", "watch"):
         L = sc[level]
         if not L["speed_jump"] or m["speed_jump"] < L["speed_jump"]:
             continue
@@ -1111,7 +1112,7 @@ def check_shock(cfg, fetch, now):
     N, _ = _minute_series(plasma, "proton_density", cutoff, n)
     T, _ = _minute_series(plasma, "proton_temperature", cutoff, n)
     B, bsrc = _minute_series(mag, "bt", cutoff, n)
-    min_dv = min([sc[lv]["speed_jump"] for lv in ("warning", "alert") if sc[lv]["speed_jump"]] or [0])
+    min_dv = min([sc[lv]["speed_jump"] for lv in ("watch", "warning", "alert") if sc[lv]["speed_jump"]] or [0])
     if not min_dv:
         return [], {}
     found, last = [], -999

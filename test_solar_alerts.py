@@ -843,7 +843,7 @@ class SpikeFilter(Base):
 
 
 class ShockArrival(Base):
-    """Interplanetary shock at L1: lasting speed jump with compression, graded WARNING / ALERT."""
+    """Interplanetary shock at L1: lasting speed jump with compression, graded WATCH / WARNING / ALERT."""
 
     def shock(self, ago=30, dv=150.0, nr=2.3, br=3.0, tr=4.0, last=None, shift=0, glitch=None, change_source=False):
         """Fake rtsw rows, one per minute for the 120 minutes before NOW+shift. The shock passes `ago` minutes
@@ -875,9 +875,19 @@ class ShockArrival(Base):
         self.assertIn("reach Earth in roughly 42 minutes", new[0].description)       # 1.5e6 km / 600 km/s
         self.assertEqual(new[0].event_time, NOW - timedelta(minutes=30))             # the minute the speed stepped up
 
-    def test_moderate_shock_is_a_warning(self):
+    def test_moderate_shock_is_a_watch(self):
         new = self.detect(dv=50.0, nr=2.0, br=1.0, tr=1.4)                             # like the January 2025 storm shock
+        self.assertEqual((new[0].level, new[0].title[:7]), ("watch", "WATCH: "))
+
+    def test_strong_but_not_extreme_shock_is_a_warning(self):
+        new = self.detect(dv=130.0, nr=2.1, br=1.6, tr=1.0)                            # speed >= 120 and two ratios met
         self.assertEqual((new[0].level, new[0].title[:9]), ("warning", "WARNING: "))
+
+    def test_alert_needs_the_top_tier(self):
+        self.assertEqual(self.detect(dv=150.0, nr=2.1, br=1.6, tr=2.4)[0].level, "warning")   # only one alert ratio met
+
+    def test_alert_speed_just_short_is_a_warning(self):
+        self.assertEqual(self.detect(dv=145.0, nr=2.3, br=3.0, tr=4.0)[0].level, "warning")
 
     def test_speed_jump_without_compression_is_not_a_shock(self):
         self.assertEqual(self.detect(nr=1.0, br=2.0, tr=3.0), [])                      # density did not rise
@@ -914,8 +924,16 @@ class ShockArrival(Base):
         self.cfg["solar_wind"]["shock"]["enabled"] = False
         self.assertEqual(self.detect(ago=40), [])
 
+    def test_watch_when_warning_and_alert_off(self):
+        self.cfg["solar_wind"]["shock"]["alert"]["speed_jump"] = 0
+        self.cfg["solar_wind"]["shock"]["warning"]["speed_jump"] = 0
+        self.assertEqual(self.detect()[0].level, "watch")
+        self.cfg["solar_wind"]["shock"]["enabled"] = False
+        self.assertEqual(self.detect(ago=40), [])
+
     def test_bad_shock_config_rejected(self):
-        for path, bad in ((("warning", "speed_jump"), 500.0), (("warning", "min_met"), 4), (("alert", "min_met"), 0)):
+        for path, bad in ((("warning", "speed_jump"), 500.0), (("watch", "speed_jump"), 130.0), (("warning", "min_met"), 4),
+                         (("alert", "min_met"), 0), (("watch", "min_met"), 4)):
             cfg = sa.load_config(os.path.join(HERE, "test_config.toml"))
             cfg["solar_wind"]["shock"][path[0]][path[1]] = bad
             with self.assertRaises(sa.ConfigError, msg=str(path)):
