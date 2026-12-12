@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Solar &amp; Geomagnetic Alerts</title>
+<link>https://SBDSBKitchener.github.io/SolarAlert/</link>
+<description>Significant solar flares, solar eruptions, geomagnetic storms, radiation storms, solar wind shocks and power-grid risk. WATCH = worth keeping an eye on; WARNING = a significant event is likely or under way; ALERT = an extreme event. Times are UTC.</description>
+<language>en</language>
+<ttl>5</ttl>
+<atom:link href="https://SBDSBKitchener.github.io/SolarAlert/feed.xml" rel="self" type="application/rss+xml"/>
+<lastBuildDate>Sun, 06 Dec 2026 23:45:20 +0000</lastBuildDate>
+<item>
+<title>WARNING: Shock wave in the solar wind heading for Earth, due about 00:14 UTC (wind speed jumped from 402 to 501 km/s)</title>
+<link>https://www.swpc.noaa.gov/products/real-time-solar-wind</link>
+<guid isPermaLink="false">shock:2026-12-06T23:25:00Z</guid>
+<pubDate>Sun, 06 Dec 2026 23:25:00 +0000</pubDate>
+<category>Solar wind shock</category>
+<category>WARNING</category>
+<description>A shock wave (a sudden jump in the speed of the solar wind, usually driven by a coronal mass ejection, a cloud thrown out by the Sun) passed the NOAA spacecraft about 1.5 million km sunward of Earth at about 2026-12-06 23:25 UTC. Solar wind speed rose from 402 to 501 km/s (+99) and stayed up; at the same time its density became 3.6 times higher and its temperature became 3.3 times higher. Level: WARNING. It should reach Earth in roughly 50 minutes, at about 00:14 UTC (give or take 15 minutes). When it arrives, Earth's magnetic field will be jolted suddenly (a 'sudden impulse'). Whether a geomagnetic storm follows depends on whether the magnetic field carried behind the shock points south; watch for follow-up storm alerts.</description>
+</item>
+<item>
+<title>WARNING: Shock wave in the solar wind heading for Earth, due about 17:54 UTC (wind speed jumped from 356 to 425 km/s)</title>
+<link>https://www.swpc.noaa.gov/products/real-time-solar-wind</link>
+<guid isPermaLink="false">shock:2026-12-06T16:56:00Z</guid>
+<pubDate>Sun, 06 Dec 2026 16:56:00 +0000</pubDate>
+<category>Solar wind shock</category>
+<category>WARNING</category>
+<description>A shock wave (a sudden jump in the speed of the solar wind, usually driven by a coronal mass ejection, a cloud thrown out by the Sun) passed the NOAA spacecraft about 1.5 million km sunward of Earth at about 2026-12-06 16:56 UTC. Solar wind speed rose from 356 to 425 km/s (+68) and stayed up; at the same time its density became 2.7 times higher and its temperature became 2.0 times higher. Level: WARNING. It should reach Earth in roughly 59 minutes, at about 17:54 UTC (give or take 15 minutes). When it arrives, Earth's magnetic field will be jolted suddenly (a 'sudden impulse'). Whether a geomagnetic storm follows depends on whether the magnetic field carried behind the shock points south; watch for follow-up storm alerts.</description>
+</item>
+<item>
+<title>WARNING: Shock wave in the solar wind heading for Earth, due about 03:03 UTC (wind speed jumped from 362 to 420 km/s)</title>
+<link>https://www.swpc.noaa.gov/products/real-time-solar-wind</link>
+<guid isPermaLink="false">shock:2026-12-06T02:04:00Z</guid>
+<pubDate>Sun, 06 Dec 2026 02:04:00 +0000</pubDate>
+<category>Solar wind shock</category>
+<category>WARNING</category>
+<description>A shock wave (a sudden jump in the speed of the solar wind, usually driven by a coronal mass ejection, a cloud thrown out by the Sun) passed the NOAA spacecraft about 1.5 million km sunward of Earth at about 2026-12-06 02:04 UTC. Solar wind speed rose from 362 to 420 km/s (+58) and stayed up; at the same time its density became 1.8 times higher and its temperature became 1.5 times higher. Level: WARNING. It should reach Earth in roughly 60 minutes, at about 03:03 UTC (give or take 15 minutes). When it arrives, Earth's magnetic field will be jolted suddenly (a 'sudden impulse'). Whether a geomagnetic storm follows depends on whether the magnetic field carried behind the shock points south; watch for follow-up storm alerts.</description>
+</item>
+<item>
+<title>WARNING: Shock wave in the solar wind heading for Earth, due about 02:19 UTC (wind speed jumped from 357 to 404 km/s)</title>
+<link>https://www.swpc.noaa.gov/products/real-time-solar-wind</link>
+<guid isPermaLink="false">shock:2026-12-06T01:18:00Z</guid>
+<pubDate>Sun, 06 Dec 2026 01:18:00 +0000</pubDate>
+<category>Solar wind shock</category>
+<category>WARNING</category>
+<description>A shock wave (a sudden jump in the speed of the solar wind, usually driven by a coronal mass ejection, a cloud thrown out by the Sun) passed the NOAA spacecraft about 1.5 million km sunward of Earth at about 2026-12-06 01:18 UTC. Solar wind speed rose from 357 to 404 km/s (+46) and stayed up; at the same time its density became 1.8 times higher and its temperature became 1.5 times higher. Level: WARNING. It should reach Earth in roughly 62 minutes, at about 02:19 UTC (give or take 15 minutes). When it arrives, Earth's magnetic field will be jolted suddenly (a 'sudden impulse'). Whether a geomagnetic storm follows depends on whether the magnetic field carried behind the shock points south; watch for follow-up storm alerts.</description>
+</item>
+<item>
+<title>WATCH: Potentially dangerous sunspot AR4583 faces Earth, N06W50 (complex magnetic layout, beta-gamma-delta)</title>
+<link>https://www.swpc.noaa.gov/products/solar-region-summary</link>
+<guid isPermaLink="false">sunspot:4583:2026-12-03T00:00:00Z</guid>
+<pubDate>Thu, 03 Dec 2026 00:00:00 +0000</pubDate>
+<category>Sunspot</category>
+<category>WATCH</category>
+<description>Level: WATCH. Sunspot region AR4583 (AR means active region; this is NOAA's number for it) is facing Earth, at N06W50 on the Sun, and has: a complex magnetic layout, class BGD (beta-gamma-delta), the kind most likely to produce major flares. Shape class Dac; covers 80 millionths of the Sun's visible half; 22 spots. Based on NOAA's region summary for 2026-12-03 UTC (updated daily, so up to a day old). Sunspot regions are where solar flares and eruptions come from; because this one faces Earth, anything it throws out could be aimed our way.</description>
+</item>
+</channel>
+</rss>
